@@ -1,0 +1,21 @@
+{
+	"enabledPlugins": {
+		"git-commit@foundry": true,
+		"skill-enforcer@foundry": true,
+		"draft@foundry": true,
+		"the-coder@foundry": true,
+		"the-workflow@foundry": true,
+		"ai-helpers@foundry": true,
+		"javascript@foundry": true,
+		"frontend@foundry": true
+	},
+	"extraKnownMarketplaces": {
+		"foundry": {
+			"source": {
+				"source": "github",
+				"repo": "xobotyi/cc-foundry"
+			}
+		}
+	},
+	"outputStyle": "the-coder:Software Engineer"
+}
