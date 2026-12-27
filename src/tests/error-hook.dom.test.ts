@@ -1,10 +1,10 @@
 import {useEffect, useState} from 'react';
-import {describe, expect, test, vi} from 'vitest';
+import {describe, expect, test, vi} from 'vite-plus/test';
 import {renderHook, renderHookServer} from '../index.js';
 
 describe('error hook DOM', () => {
 	function throwError(shouldThrow?: boolean) {
-		if (shouldThrow) {
+		if (shouldThrow === true) {
 			throw new Error('expected');
 		}
 	}
@@ -106,7 +106,7 @@ describe('error hook DOM', () => {
 
 describe('error hook SSR client', () => {
 	function throwError(shouldThrow?: boolean) {
-		if (shouldThrow) {
+		if (shouldThrow === true) {
 			throw new Error('expected');
 		}
 	}

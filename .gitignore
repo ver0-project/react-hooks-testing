@@ -3,6 +3,8 @@
 node_modules
 dist
 coverage
+/.claude/settings.local.json
+/.claude/worktrees/
 
 .pnp.*
 .yarn/*
@@ -11,3 +13,4 @@ coverage
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+.vitest/

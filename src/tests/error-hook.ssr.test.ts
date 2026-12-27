@@ -1,9 +1,9 @@
-import {describe, expect, test} from 'vitest';
+import {describe, expect, test} from 'vite-plus/test';
 import {renderHookServer} from '../index.js';
 
 describe('error hook SSR', () => {
 	function throwError(shouldThrow?: boolean) {
-		if (shouldThrow) {
+		if (shouldThrow === true) {
 			throw new Error('expected');
 		}
 	}
