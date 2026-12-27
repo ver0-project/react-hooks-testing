@@ -18,3 +18,8 @@ updates:
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "chore(deps)"
+    # `vp migrate` updates these packages. Dependabot raises `vite-plus` without the `vite` resolution in package.json:
+    # `vp pack` then fails, and `vp check` and `vp test` pass on the old core.
+    ignore:
+      - dependency-name: "vite-plus"
+      - dependency-name: "@vitest/coverage-v8"

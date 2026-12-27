@@ -1,5 +1,5 @@
 import {useCallback, useState} from 'react';
-import {describe, expect, test} from 'vitest';
+import {describe, expect, test} from 'vite-plus/test';
 import {renderHookServer} from '../render-hook-server.js';
 
 describe('hydration errors tests', () => {

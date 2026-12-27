@@ -60,11 +60,11 @@ The test suite is organized into:
 
 ### Development Dependencies
 
-- `vitest`: Modern testing framework
+- `vite-plus`: Toolchain behind the `vp` command (vitest, tsdown), configured in `vite.config.ts`
 - `jsdom`: DOM environment simulation
 - `@types/react`: TypeScript definitions for React
 - `eslint`: Code linting and quality
-- `typescript`: TypeScript compiler
+- `typescript`: Generates the type declarations in `vp pack`
 
 ## Usage Patterns
 
@@ -78,10 +78,18 @@ The library supports various testing patterns:
 
 ## Build and Development
 
-- **Build**: `yarn build` - Compiles TypeScript to JavaScript
+- **Build**: `yarn build` - Bundles `src/index.ts` with `vp pack`
 - **Test**: `yarn test` - Runs the test suite
 - **Lint**: `yarn lint` - Code quality checks
 - **Coverage**: `yarn test:coverage` - Test coverage analysis
+
+Tests import the test API from `vite-plus/test`. The README examples import it from `vitest`, because they are for users
+of the library.
+
+Update Vite+ with the global `vp`: run `vp upgrade`, then `vp migrate`. Keep the `vite` resolution that it writes and
+undo its other package-manager settings. Replace each `catalog:` with a plain version, because Dependabot cannot update
+Yarn catalogs. Then remove the catalog and the added `npmPreapprovedPackages` entries from `.yarnrc.yml`, and any
+`vitest` resolution or dependency. Run `vp install` last: it updates the lockfile.
 
 ## Distribution
 
@@ -96,7 +104,7 @@ The library is published as an npm package with:
 Automated CI pipeline includes:
 
 - Code linting and formatting
-- TypeScript compilation
+- Library build
 - Test execution with coverage
 - Automated releases via semantic-release
 - Dependabot integration for dependency updates
