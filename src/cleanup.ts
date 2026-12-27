@@ -9,7 +9,7 @@ export async function hooksCleanup() {
 	for (const cb of cbs) {
 		cbs.delete(cb);
 
-		// eslint-disable-next-line no-await-in-loop
+		// oxlint-disable-next-line no-await-in-loop
 		await cb();
 	}
 }

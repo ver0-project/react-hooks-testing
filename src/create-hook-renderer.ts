@@ -25,7 +25,7 @@ export type ResultValues<T> = ResultValue<T> & {
 function newResults<T>() {
 	const results: Array<ResultValue<T>> = [];
 
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions,@typescript-eslint/no-unsafe-type-assertion
+	// oxlint-disable-next-line typescript/consistent-type-assertions,typescript/no-unsafe-type-assertion
 	const result = {
 		get all() {
 			return [...results];
@@ -54,10 +54,10 @@ function newResults<T>() {
 
 	return {
 		result,
-		setValue(value: T) {
+		setValue(this: void, value: T) {
 			results.push(Object.freeze({value, error: undefined}));
 		},
-		setError(error: Error) {
+		setError(this: void, error: Error) {
 			results.push(Object.freeze({error, value: undefined}));
 		},
 	};
@@ -65,16 +65,16 @@ function newResults<T>() {
 
 // Describes generic hook renderer, disregarding the environment-specific details.
 export type Renderer<Props> = {
-	render(props?: Props): Promise<void>;
-	rerender(props?: Props): Promise<void>;
-	unmount(): Promise<void>;
+	render(this: void, props?: Props): Promise<void>;
+	rerender(this: void, props?: Props): Promise<void>;
+	unmount(this: void): Promise<void>;
 };
 
 // Describes the props that renderer creator receives, which allows it to expose callback invocation results.
 export type RendererProps<Props, Result> = {
-	callback(props: Props): Result;
-	setValue(value: Result): void;
-	setError(error: Error): void;
+	callback(this: void, props: Props): Result;
+	setValue(this: void, value: Result): void;
+	setError(this: void, error: Error): void;
 };
 
 // Describes the renderer creator function that creates a renderer for a specific hook.

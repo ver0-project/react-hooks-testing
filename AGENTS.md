@@ -60,10 +60,10 @@ The test suite is organized into:
 
 ### Development Dependencies
 
-- `vite-plus`: Toolchain behind the `vp` command (vitest, tsdown), configured in `vite.config.ts`
+- `vite-plus`: Toolchain behind the `vp` command (vitest, oxlint, oxfmt, tsdown), configured in `vite.config.ts`
+- `@ver0/oxlint-config`: Shared oxlint presets
 - `jsdom`: DOM environment simulation
 - `@types/react`: TypeScript definitions for React
-- `eslint`: Code linting and quality
 - `typescript`: Generates the type declarations in `vp pack`
 
 ## Usage Patterns
@@ -80,6 +80,7 @@ The library supports various testing patterns:
 
 - **Build**: `yarn build` - Bundles `src/index.ts` with `vp pack`
 - **Test**: `yarn test` - Runs the test suite
+- **Check**: `vp check` - Checks format, lint and types; `vp check --fix` fixes format and lint
 - **Lint**: `yarn lint` - Code quality checks
 - **Coverage**: `yarn test:coverage` - Test coverage analysis
 
@@ -103,7 +104,7 @@ The library is published as an npm package with:
 
 Automated CI pipeline includes:
 
-- Code linting and formatting
+- Format, lint and type checks
 - Library build
 - Test execution with coverage
 - Automated releases via semantic-release

@@ -3,7 +3,7 @@ import {renderHookServer} from '../index.js';
 
 describe('error hook SSR', () => {
 	function throwError(shouldThrow?: boolean) {
-		if (shouldThrow) {
+		if (shouldThrow === true) {
 			throw new Error('expected');
 		}
 	}

@@ -4,22 +4,22 @@ updates:
     directory: /
     schedule:
       interval: daily
-      time: "00:00"
-      timezone: "Etc/UTC"
+      time: '00:00'
+      timezone: 'Etc/UTC'
 
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: daily
-      time: "00:00"
-      timezone: "Etc/UTC"
+      time: '00:00'
+      timezone: 'Etc/UTC'
     rebase-strategy: auto
     versioning-strategy: increase
     commit-message:
-      prefix: "fix(deps)"
-      prefix-development: "chore(deps)"
+      prefix: 'fix(deps)'
+      prefix-development: 'chore(deps)'
     # `vp migrate` updates these packages. Dependabot raises `vite-plus` without the `vite` resolution in package.json:
     # `vp pack` then fails, and `vp check` and `vp test` pass on the old core.
     ignore:
-      - dependency-name: "vite-plus"
-      - dependency-name: "@vitest/coverage-v8"
+      - dependency-name: 'vite-plus'
+      - dependency-name: '@vitest/coverage-v8'
