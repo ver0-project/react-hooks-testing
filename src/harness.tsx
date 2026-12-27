@@ -29,7 +29,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
 	// ReactNode types now contain `Promise<>` in return type, therefore
 	// linter thinks that we have to make render function async
-	// eslint-disable-next-line @typescript-eslint/promise-function-async
+	// oxlint-disable-next-line typescript/promise-function-async
 	render() {
 		if (this.state.hasError) {
 			return null;

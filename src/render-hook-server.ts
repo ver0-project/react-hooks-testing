@@ -22,7 +22,7 @@ function createServerRenderer<Props, Result>(
 			try {
 				output = renderToString(harness(props));
 			} catch (error: unknown) {
-				// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+				// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 				rendererProps.setError(error as Error);
 			}
 		},
