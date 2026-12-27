@@ -36,12 +36,12 @@
 	},
 	"devDependencies": {
 		"@types/react": "^19.2.5",
-		"@types/react-dom": "^19.2.2",
+		"@types/react-dom": "^19.3.0",
 		"@ver0/oxlint-config": "^2.0.4",
 		"@vitest/coverage-v8": "^5.1.2",
 		"jsdom": "^31.3.0",
 		"react": "^19.2.0",
-		"react-dom": "^19.2.0",
+		"react-dom": "^19.3.1",
 		"semantic-release": "^26.0.3",
 		"typescript": "^7.1.2",
 		"vite-plus": "^1.12.0"
