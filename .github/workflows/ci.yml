@@ -21,18 +21,19 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: 'Enable corepack'
-        run: corepack enable
-      - uses: actions/setup-node@v6
+      - name: 'Setup Vite+'
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: 24
-          cache: 'yarn'
+          node-version: 'lts'
+          cache: true
+          # installed explicitly below, to keep the lockfile immutable
+          run-install: false
 
       - name: "Install dependencies"
-        run: yarn install --immutable
+        run: vp install --frozen-lockfile
 
       - name: "Lint"
-        run: yarn lint -f @ver0/gha
+        run: vp exec eslint -f @ver0/gha
 
   build:
     name: "Build"
@@ -42,18 +43,18 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: 'Enable corepack'
-        run: corepack enable
-      - uses: actions/setup-node@v6
+      - name: 'Setup Vite+'
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: 24
-          cache: 'yarn'
+          node-version: 'lts'
+          cache: true
+          run-install: false
 
       - name: "Install dependencies"
-        run: yarn install --immutable
+        run: vp install --frozen-lockfile
 
       - name: "Build"
-        run: yarn build
+        run: vp run build
 
   test:
     name: "Test"
@@ -63,18 +64,18 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: 'Enable corepack'
-        run: corepack enable
-      - uses: actions/setup-node@v6
+      - name: 'Setup Vite+'
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: 24
-          cache: 'yarn'
+          node-version: 'lts'
+          cache: true
+          run-install: false
 
       - name: "Install dependencies"
-        run: yarn install --immutable
+        run: vp install --frozen-lockfile
 
       - name: "Test"
-        run: yarn test:coverage --reporter='github-actions' --reporter='junit' --outputFile='./coverage/test-report.junit.xml' --reporter=default
+        run: vp test --run --coverage --reporter='github-actions' --reporter='junit' --outputFile='./coverage/test-report.junit.xml' --reporter=default
 
       - name: "Upload coverage to Codecov"
         uses: codecov/codecov-action@v5
@@ -121,21 +122,21 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: "master"
-      - name: 'Enable corepack'
-        run: corepack enable
-      - uses: actions/setup-node@v6
+      - name: 'Setup Vite+'
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: 24
-          cache: 'yarn'
+          node-version: 'lts'
+          cache: true
+          run-install: false
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: vp install --frozen-lockfile
 
       - name: "Build"
-        run: yarn build
+        run: vp run build
 
       - name: "Release"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: yarn semantic-release
+        run: vp exec semantic-release

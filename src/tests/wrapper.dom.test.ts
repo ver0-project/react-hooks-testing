@@ -1,6 +1,6 @@
 import {createContext, createElement, useContext} from 'react';
 import type {PropsWithChildren} from 'react';
-import {describe, expect, test} from 'vitest';
+import {describe, expect, test} from 'vite-plus/test';
 import {renderHook} from '../index.js';
 
 describe('wrapper dom test', () => {

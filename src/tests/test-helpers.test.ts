@@ -1,4 +1,4 @@
-import {expect} from 'vitest';
+import {expect} from 'vite-plus/test';
 import type {ResultValue} from '../index.js';
 
 /**
