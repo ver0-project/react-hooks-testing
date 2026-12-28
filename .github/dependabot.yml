@@ -18,6 +18,13 @@ updates:
     commit-message:
       prefix: 'fix(deps)'
       prefix-development: 'chore(deps)'
+    groups:
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
     # `vp migrate` updates these packages. Dependabot raises `vite-plus` without the `vite` resolution in package.json:
     # `vp pack` then fails, and `vp check` and `vp test` pass on the old core.
     ignore:
