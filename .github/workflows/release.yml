@@ -1,0 +1,42 @@
+name: 'Release'
+
+on:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  semantic-release:
+    name: 'Release'
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      # constraint: the npm trusted publisher names release.yml, so a rename of this file breaks publishing
+      id-token: write
+    steps:
+      - name: 'Checkout'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: 'Setup Vite+'
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
+        with:
+          node-version: 'lts'
+          run-install: false
+
+      - name: 'Install dependencies'
+        run: vp install --frozen-lockfile
+
+      - name: 'Build'
+        run: vp run build
+
+      - name: 'Release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: vp exec semantic-release

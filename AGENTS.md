@@ -107,7 +107,8 @@ Automated CI pipeline includes:
 - Format, lint and type checks
 - Library build
 - Test execution with coverage
-- Automated releases via semantic-release
 - Dependabot integration for dependency updates
+
+`release.yml` runs semantic-release after the `CI` workflow succeeds on `master`.
 
 This library serves as a foundation for comprehensive React hook testing across different rendering environments.
