@@ -90,7 +90,11 @@ of the library.
 Update Vite+ with the global `vp`: run `vp upgrade`, then `vp migrate`. Keep the `vite` resolution that it writes and
 undo its other package-manager settings. Replace each `catalog:` with a plain version, because Dependabot cannot update
 Yarn catalogs. Then remove the catalog and the added `npmPreapprovedPackages` entries from `.yarnrc.yml`, and any
-`vitest` resolution or dependency. Run `vp install` last: it updates the lockfile.
+`vitest` resolution. Run `vp install` last: it updates the lockfile.
+
+`package.json` declares `vite` and `vitest` to meet peer dependencies: `@vitest/coverage-v8` needs `vitest`, and
+`vitest` needs `vite`. Keep both and `@vitest/coverage-v8` at the exact versions that `vp migrate` writes to the
+catalog.
 
 ## Distribution
 

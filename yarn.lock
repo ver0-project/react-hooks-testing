@@ -1378,13 +1378,15 @@ __metadata:
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.3.0"
     "@ver0/oxlint-config": "npm:^2.0.4"
-    "@vitest/coverage-v8": "npm:^5.1.2"
+    "@vitest/coverage-v8": "npm:5.1.2"
     jsdom: "npm:^31.3.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     semantic-release: "npm:^26.0.3"
     typescript: "npm:^7.1.2"
+    vite: "npm:@voidzero-dev/vite-plus-core@8.4.5000"
     vite-plus: "npm:^1.12.0"
+    vitest: "npm:5.1.2"
   peerDependencies:
     react: ^19.1.0
     react-dom: ^19.1.0
@@ -1426,7 +1428,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/coverage-v8@npm:^5.1.2":
+"@vitest/coverage-v8@npm:5.1.2":
   version: 5.1.2
   resolution: "@vitest/coverage-v8@npm:5.1.2"
   dependencies:
