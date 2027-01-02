@@ -113,6 +113,7 @@ Automated CI pipeline includes:
 - Test execution with coverage
 - Dependabot integration for dependency updates
 
-`release.yml` runs semantic-release after the `CI` workflow succeeds on `master`.
+The last job of each `CI` run that passes on `master` starts `release.yml`, which runs semantic-release on the tested
+commit.
 
 This library serves as a foundation for comprehensive React hook testing across different rendering environments.
